@@ -736,7 +736,7 @@ export default function App() {
   return (
     <div className="shell">
       <header className="site-header">
-        <a className="brand" href={BASE}>Mom's Cookbook</a>
+        <a className="brand" href={BASE}>Wicked Awesome Recipes</a>
         <nav aria-label="Main navigation">
           <a href="#/" aria-current={admin ? undefined : 'page'}>Recipes</a>
           <a href="#/admin" aria-current={admin ? 'page' : undefined}>Admin</a>

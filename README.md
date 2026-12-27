@@ -1,4 +1,4 @@
-# Mom's Cookbook
+# Wicked Awesome Recipes
 
 A static React/Vite recipe site on **GitHub Pages**, with a password-protected **Cloudflare Worker** for authoring. GitHub is the data store: each recipe is a JSON file on `main`, and photos live in the repository. There is no database or application server for public reads.
 

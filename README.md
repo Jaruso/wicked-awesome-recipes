@@ -114,7 +114,7 @@ The Worker workflow does **not** rerun when only `recipes/`, `src/`, or document
 
 | Name | Type | Used by | Purpose |
 | --- | --- | --- | --- |
-| `VITE_API_URL` | **Workflow environment** (public) | Pages build | Production Worker HTTPS base URL, set in `pages.yml` without a trailing slash. No repository variable is needed. |
+| `VITE_API_URL` | **Variable** (public) | Pages build | Production Worker HTTPS base URL without a trailing slash. `pages.yml` falls back to the production Worker URL above if this variable is unset. |
 | `CLOUDFLARE_ACCOUNT_ID` | **Secret** | Worker deploy workflow | Cloudflare account ID for automated deployment. |
 | `CLOUDFLARE_API_TOKEN` | **Secret** | Worker deploy workflow | Cloudflare API token with Workers deployment permissions in the target account. |
 
@@ -149,7 +149,7 @@ Generate long, independent secrets/passwords (for example, `openssl rand -base64
 2. Create the GitHub fine-grained PAT with Contents read/write, and set the three Cloudflare **runtime secrets** above.
 3. Deploy the Worker (manual command below) and verify `GET /api/health`.
 4. In GitHub **Settings → Pages**, select **GitHub Actions** as the source and set the custom domain to `wickedawesomerecipes.com`. Configure the apex DNS records to point to GitHub Pages and the `www` CNAME to `jaruso.github.io`; enable **Enforce HTTPS** once DNS and the certificate are ready. The Vite build uses relative asset URLs, so the same build supports both the original project path and the custom domain.
-5. Configure the GitHub secrets above; the production API URL is set in `pages.yml`. Run the Pages workflow and Worker workflow once to verify deployment.
+5. Configure the GitHub variable and secrets above. Run the Pages workflow and Worker workflow once to verify deployment.
 
 ### Manual triggers (still use GitHub Actions)
 

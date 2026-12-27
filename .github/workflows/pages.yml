@@ -41,7 +41,7 @@ jobs:
         run: node --test src/recipe-search.test.js
       - name: Build
         env:
-          VITE_API_URL: https://wicked-awesome-recipes-api.joseph-caruso-pc.workers.dev
+          VITE_API_URL: ${{ vars.VITE_API_URL || 'https://wicked-awesome-recipes-api.joseph-caruso-pc.workers.dev' }}
         run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

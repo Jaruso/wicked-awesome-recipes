@@ -195,3 +195,29 @@ test('draft status must be a boolean', async () => {
   const response = await api('/api/recipes', 'POST', token, { ...record, draft: 'true' });
   assert.equal(response.status, 400);
 });
+
+test('CORS allows the cookbook domains and rejects unrelated origins', async () => {
+  for (const origin of [
+    'https://wickedawesomerecipes.com',
+    'https://www.wickedawesomerecipes.com',
+    'https://jaruso.github.io',
+    'http://localhost:5173',
+  ]) {
+    const preflight = await worker.fetch(new Request('https://example.workers.dev/api/login', {
+      method: 'OPTIONS',
+      headers: { Origin: origin, 'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'content-type, authorization' },
+    }), env);
+    assert.equal(preflight.status, 204);
+    assert.equal(preflight.headers.get('Access-Control-Allow-Origin'), origin);
+    const health = await worker.fetch(new Request('https://example.workers.dev/api/health', {
+      headers: { Origin: origin },
+    }), env);
+    assert.equal(health.status, 200);
+    assert.equal(health.headers.get('Access-Control-Allow-Origin'), origin);
+  }
+  const rejected = await worker.fetch(new Request('https://example.workers.dev/api/login', {
+    method: 'OPTIONS', headers: { Origin: 'https://unrelated.example' },
+  }), env);
+  assert.equal(rejected.status, 403);
+  assert.equal(rejected.headers.get('Access-Control-Allow-Origin'), null);
+});

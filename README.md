@@ -2,8 +2,9 @@
 
 A static React/Vite recipe site on **GitHub Pages**, with a password-protected **Cloudflare Worker** for authoring. GitHub is the data store: each recipe is a JSON file on `main`, and photos live in the repository. There is no database or application server for public reads.
 
-- **Site:** https://jaruso.github.io/moms-cookbook/
-- **Admin:** https://jaruso.github.io/moms-cookbook/#/admin
+- **Site:** https://wickedawesomerecipes.com/
+- **Admin:** https://wickedawesomerecipes.com/#/admin
+- **Original GitHub Pages address:** https://jaruso.github.io/moms-cookbook/
 - **Worker:** https://moms-cookbook-api.joseph-caruso-pc.workers.dev
 
 ## Architecture
@@ -84,7 +85,7 @@ Ingredient rows are serialized to strings (such as `"2 cups flour"`) for publish
 
 Errors are JSON `{"error":"..."}`, with common statuses **400** (validation), **401** (missing/invalid login or bearer token), **403** (disallowed origin), **404** (not found), **409** (stale SHA), **413** (oversized request), **502** (GitHub upstream error), and **503** (missing Worker runtime secrets). Non-health requests with unsupported methods may return **405**.
 
-CORS origins are explicitly allowed in `worker/src/index.js`: `https://jaruso.github.io` and `http://localhost:5173`. CORS does not replace authentication.
+CORS origins are explicitly allowed in `worker/src/index.js`: `https://wickedawesomerecipes.com`, `https://www.wickedawesomerecipes.com`, `https://jaruso.github.io`, and `http://localhost:5173`. CORS does not replace authentication.
 
 ## CI/CD
 
@@ -146,7 +147,7 @@ Generate long, independent secrets/passwords (for example, `openssl rand -base64
 1. Install **Node.js 22+** and authenticate Wrangler (`cd worker && npx wrangler login`).
 2. Create the GitHub fine-grained PAT with Contents read/write, and set the three Cloudflare **runtime secrets** above.
 3. Deploy the Worker (manual command below) and verify `GET /api/health`.
-4. In GitHub **Settings → Pages**, select **GitHub Actions** as the source.
+4. In GitHub **Settings → Pages**, select **GitHub Actions** as the source and set the custom domain to `wickedawesomerecipes.com`. Configure the apex DNS records to point to GitHub Pages and the `www` CNAME to `jaruso.github.io`; enable **Enforce HTTPS** once DNS and the certificate are ready. The Vite build uses relative asset URLs, so the same build supports both the original project path and the custom domain.
 5. Configure the GitHub variable and secrets above. Run the Pages workflow and Worker workflow once to verify deployment.
 
 ### Manual triggers (still use GitHub Actions)

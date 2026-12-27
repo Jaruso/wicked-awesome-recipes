@@ -2,7 +2,12 @@ const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 const SESSION_MS = 4 * 60 * 60 * 1000;
 const MAX_BODY_CHARS = 1_500_000;
-const ALLOWED_ORIGINS = new Set(['https://jaruso.github.io', 'http://localhost:5173']);
+const ALLOWED_ORIGINS = new Set([
+  'https://wickedawesomerecipes.com',
+  'https://www.wickedawesomerecipes.com',
+  'https://jaruso.github.io',
+  'http://localhost:5173',
+]);
 
 class ApiError extends Error {
   constructor(message, status = 400) {

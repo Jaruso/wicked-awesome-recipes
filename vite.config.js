@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: '/moms-cookbook/',
+  // Relative assets work on both the GitHub Pages project path and the custom domain.
+  base: './',
 });

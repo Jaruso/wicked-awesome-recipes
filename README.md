@@ -6,7 +6,7 @@ A static React/Vite recipe site on **GitHub Pages**, with a password-protected *
 - **Admin:** https://wickedawesomerecipes.com/#/admin
 - **Repository:** https://github.com/Jaruso/wicked-awesome-recipes
 - **Default GitHub Pages address:** https://jaruso.github.io/wicked-awesome-recipes/
-- **Worker:** https://moms-cookbook-api.joseph-caruso-pc.workers.dev
+- **Worker:** https://wicked-awesome-recipes-api.joseph-caruso-pc.workers.dev
 
 ## Architecture
 
@@ -38,7 +38,7 @@ flowchart LR
 
 ## Worker API contract
 
-Base URL: `https://moms-cookbook-api.joseph-caruso-pc.workers.dev`. Requests and responses use JSON. All endpoints except health and login require `Authorization: Bearer <token>`; tokens are HMAC-signed with `SESSION_SECRET` and expire after **4 hours**.
+Base URL: `https://wicked-awesome-recipes-api.joseph-caruso-pc.workers.dev`. Requests and responses use JSON. All endpoints except health and login require `Authorization: Bearer <token>`; tokens are HMAC-signed with `SESSION_SECRET` and expire after **4 hours**.
 
 | Method | Endpoint | Request | Success response |
 | --- | --- | --- | --- |
@@ -114,7 +114,7 @@ The Worker workflow does **not** rerun when only `recipes/`, `src/`, or document
 
 | Name | Type | Used by | Purpose |
 | --- | --- | --- | --- |
-| `VITE_API_URL` | **Variable** (public) | Pages build | Worker HTTPS base URL, without trailing slash. Optional with current `pages.yml`: it falls back to the production Worker URL above. |
+| `VITE_API_URL` | **Workflow environment** (public) | Pages build | Production Worker HTTPS base URL, set in `pages.yml` without a trailing slash. No repository variable is needed. |
 | `CLOUDFLARE_ACCOUNT_ID` | **Secret** | Worker deploy workflow | Cloudflare account ID for automated deployment. |
 | `CLOUDFLARE_API_TOKEN` | **Secret** | Worker deploy workflow | Cloudflare API token with Workers deployment permissions in the target account. |
 
@@ -149,7 +149,7 @@ Generate long, independent secrets/passwords (for example, `openssl rand -base64
 2. Create the GitHub fine-grained PAT with Contents read/write, and set the three Cloudflare **runtime secrets** above.
 3. Deploy the Worker (manual command below) and verify `GET /api/health`.
 4. In GitHub **Settings → Pages**, select **GitHub Actions** as the source and set the custom domain to `wickedawesomerecipes.com`. Configure the apex DNS records to point to GitHub Pages and the `www` CNAME to `jaruso.github.io`; enable **Enforce HTTPS** once DNS and the certificate are ready. The Vite build uses relative asset URLs, so the same build supports both the original project path and the custom domain.
-5. Configure the GitHub variable and secrets above. Run the Pages workflow and Worker workflow once to verify deployment.
+5. Configure the GitHub secrets above; the production API URL is set in `pages.yml`. Run the Pages workflow and Worker workflow once to verify deployment.
 
 ### Manual triggers (still use GitHub Actions)
 
@@ -171,7 +171,7 @@ Uses `worker/wrangler.toml` and the existing Cloudflare runtime secrets. If this
 ```bash
 git pull
 npm install
-VITE_API_URL=https://moms-cookbook-api.joseph-caruso-pc.workers.dev npm run build
+VITE_API_URL=https://wicked-awesome-recipes-api.joseph-caruso-pc.workers.dev npm run build
 npx --yes gh-pages -d dist -b gh-pages
 ```
 

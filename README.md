@@ -4,7 +4,8 @@ A static React/Vite recipe site on **GitHub Pages**, with a password-protected *
 
 - **Site:** https://wickedawesomerecipes.com/
 - **Admin:** https://wickedawesomerecipes.com/#/admin
-- **Original GitHub Pages address:** https://jaruso.github.io/moms-cookbook/
+- **Repository:** https://github.com/Jaruso/wicked-awesome-recipes
+- **Default GitHub Pages address:** https://jaruso.github.io/wicked-awesome-recipes/
 - **Worker:** https://moms-cookbook-api.joseph-caruso-pc.workers.dev
 
 ## Architecture
@@ -125,8 +126,8 @@ The Worker workflow does **not** rerun when only `recipes/`, `src/`, or document
 | --- | --- | --- |
 | `ADMIN_PASSWORD` | **Worker secret** | Shared admin login password; no email-based reset. |
 | `SESSION_SECRET` | **Worker secret** | Key for HMAC signing/validating 4-hour session tokens; use an independent random value. |
-| `GITHUB_TOKEN` | **Worker secret** | Fine-grained GitHub PAT scoped to `Jaruso/moms-cookbook` with **Contents: Read and write**; used for recipe and image commits. |
-| `REPO_OWNER` / `REPO_NAME` | Nonsecret `[vars]` in `worker/wrangler.toml` | `Jaruso` / `moms-cookbook`. |
+| `GITHUB_TOKEN` | **Worker secret** | Fine-grained GitHub PAT scoped to `Jaruso/wicked-awesome-recipes` with **Contents: Read and write**; used for recipe and image commits. |
+| `REPO_OWNER` / `REPO_NAME` | Nonsecret `[vars]` in `worker/wrangler.toml` | `Jaruso` / `wicked-awesome-recipes`. |
 
 Configure production Worker secrets from `worker/` (Wrangler prompts for each value; do not commit secrets):
 

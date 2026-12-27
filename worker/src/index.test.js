@@ -7,7 +7,7 @@ const env = {
   SESSION_SECRET: 'long-test-secret-for-signing-tokens-123',
   GITHUB_TOKEN: 'not-a-real-token',
   REPO_OWNER: 'Jaruso',
-  REPO_NAME: 'moms-cookbook',
+  REPO_NAME: 'wicked-awesome-recipes',
 };
 const sha1 = 'a'.repeat(40);
 const sha2 = 'b'.repeat(40);
